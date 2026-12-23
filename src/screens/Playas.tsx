@@ -22,12 +22,12 @@ type Playa = {
 }
 
 const PLAYAS: Playa[] = [
-  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Amplia playa urbana de arena fina situada al norte del castillo, con gran paseo marítimo y todos los servicios.', lat: 40.3620, lon: 0.4110 },
-  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Playa de arena fina y aguas tranquilas protegida por espigones, muy frecuentada por familias.', lat: 40.3550, lon: 0.4050 },
-  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa semiurbana abierta y tranquila situada hacia el sur, junto a la zona marismeña.', lat: 40.3380, lon: 0.4180 },
-  { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Acogedora playa de arena fina y aguas transparentes con zonas de rocas.', lat: 40.3470, lon: 0.4120 },
-  { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa natural de cantos rodados y arena, en entorno tranquilo y residencial.', lat: 40.3300, lon: 0.4220 },
-  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Larga playa virgen de arena fina y dunas situada al sur del término municipal.', lat: 40.3150, lon: 0.4280 },
+  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Playa urbana de gran extensión situada junto al casco histórico de Vinaròs, de arena fina y dorada, con Bandera Azul y dotada de un magnífico paseo marítimo.', lat: 40.3620, lon: 0.4110 },
+  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Popular playa urbana de arena dorada protegida por un dique de contención en forma de pequeña bahía, dotada de Bandera Azul y rodeada de palmeras y pinos.', lat: 40.3550, lon: 0.4050 },
+  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa semiurbana y concurrida de arena fina y grava situada en la costa norte, con buenos accesos y servicios básicos.', lat: 40.3380, lon: 0.4180 },
+  { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Acogedora cala de grava y cantos rodados situada en la zona turística norte, con aguas cristalinas de azul turquesa ideales para el baño y el buceo.', lat: 40.3470, lon: 0.4120 },
+  { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa tranquila de arena gruesa y cantos rodados ubicada en la zona residencial norte, perfecta para el descanso y la práctica de snorkel.', lat: 40.3300, lon: 0.4220 },
+  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Cala natural de grava y cantos rodados situada en la hermosa zona turística norte de Vinaròs, muy apreciada por la gran limpieza de sus aguas y para practicar submarinismo.', lat: 40.3150, lon: 0.4280 },
 ]
 
 type DatosMarinos = {
