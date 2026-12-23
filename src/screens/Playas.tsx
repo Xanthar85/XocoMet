@@ -22,12 +22,29 @@ type Playa = {
 }
 
 const PLAYAS: Playa[] = [
-  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Playa urbana de gran extensión situada junto al casco histórico de Vinaròs, de arena fina y dorada, con Bandera Azul y dotada de un magnífico paseo marítimo.', lat: 40.4697, lon: 0.4786 },
-  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Popular playa urbana de arena dorada conectada con el paseo marítimo, dotada de servicios y próxima al centro histórico.', lat: 40.4722, lon: 0.4792 },
-  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa abierta de cantos rodados y aguas limpias situada en la zona turística sur de Vinaròs.', lat: 40.4444, lon: 0.4542 },
+  { id: 'riu-senia', nombre: 'Playa Nudista del Riu de la Sénia', descripcion: 'La primera playa por el norte, ubicada junto a la desembocadura del río de la Sénia (frontera autonómica). Entorno totalmente natural y apartado.', lat: 40.5200, lon: 0.5153 },
+  { id: 'sol-de-riu', nombre: 'Playa de Sòl de Riu', descripcion: 'Situada en el paraje natural de Sòl de Riu, donde el río de la Sénia desemboca formando un delta menor y un humedal de gran valor ecológico.', lat: 40.5139, lon: 0.5097 },
+  { id: 'deveses', nombre: 'Playa de les Deveses', descripcion: 'Extensa cala de cantos rodados y grava enmarcada por un entorno natural rústico y acantilados bajos.', lat: 40.5127, lon: 0.5088 },
+  { id: 'timbes', nombre: 'Cala de les Timbes', descripcion: 'Pequeña cala de costa acantilada, ideal para el baño tranquilo y la desconexión en la zona norte.', lat: 40.5069, lon: 0.5056 },
+  { id: 'llanetes', nombre: 'Cala de les Llanetes', descripcion: 'Extensa cala situada en la zona turística norte. Conformada por grava y cantos rodados. Destaca por la belleza de sus acantilados y práctica de submarinismo.', lat: 40.5042, lon: 0.5033 },
+  { id: 'roca-plana', nombre: 'Cala de la Roca Plana', descripcion: 'Caracterizada por formaciones rocosas planas que facilitan el acceso al agua y el descanso al sol.', lat: 40.5028, lon: 0.5028 },
+  { id: 'pastor', nombre: 'Cala del Pastor', descripcion: 'Cala de reducidas dimensiones ubicada en la zona turística norte, de carácter íntimo y aguas cristalinas.', lat: 40.5019, lon: 0.5022 },
+  { id: 'barbiguera', nombre: 'Playa de la Barbiguera', descripcion: 'Extensa cala que coincide parcialmente con la desembocadura del barranco homónimo. Compuesta por arena y cantos rodados, alto valor paisajístico.', lat: 40.4979, lon: 0.4986 },
   { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Playa abierta compuesta de cantos rodados y grava, dotada de fácil acceso desde las urbanizaciones de la costa norte.', lat: 40.4958, lon: 0.4972 },
+  { id: 'cossis', nombre: 'Cala dels Cossis', descripcion: 'Pequeña cala situada en la zona turística norte, muy próxima al casco urbano, ideal para el descanso y un baño tranquilo protegido del viento.', lat: 40.4897, lon: 0.4942 },
+  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Playa de arena gruesa y dorada rodeada de palmeras, situada junto al extremo norte del Fortí. Dispone de servicios estivales y chiringuito.', lat: 40.4722, lon: 0.4792 },
+  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'La playa de mayor atracción turística de Vinaròs. Ubicada junto al casco histórico, cuenta con Bandera Azul, arena fina y total accesibilidad.', lat: 40.4697, lon: 0.4786 },
+  { id: 'boca-del-riu', nombre: 'Playa de la Boca del Riu', descripcion: 'Espacio costero situado junto a la desembocadura del río Servol en el núcleo urbano.', lat: 40.4667, lon: 0.4764 },
+  { id: 'clot', nombre: 'Playa del Clot', descripcion: 'Playa de arena fina situada en zona urbana consolidada, con alta afluencia y ambiente familiar.', lat: 40.4625, lon: 0.4722 },
+  { id: 'pinar', nombre: 'Playa del Pinar', descripcion: 'Pequeña playa urbana de transición hacia el sur.', lat: 40.4583, lon: 0.4681 },
   { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa mixta de arena y grava situada al sur del núcleo urbano, muy frecuentada por vecinos y bañistas.', lat: 40.4542, lon: 0.4639 },
-  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Cala del Puntal (I y II), situada inequívocamente en la zona turística sur de Vinaròs. Compuesta por grava y cantos rodados, con vegetación típica mediterránea y un entorno de gran valor paisajístico.', lat: 40.4487, lon: 0.4575 },
+  { id: 'foradada', nombre: 'Cala de la Foradada', descripcion: 'Singular cala de la zona sur caracterizada por formaciones geológicas erosionadas por el mar.', lat: 40.4500, lon: 0.4597 },
+  { id: 'pintes-fondo', nombre: 'Cala del Pintes / Fondo de Bola', descripcion: 'Conjunto de calas de cantos rodados y aguas transparentes muy valoradas para el buceo de superficie y la tranquilidad.', lat: 40.4494, lon: 0.4583 },
+  { id: 'puntal', nombre: 'Playa del Puntal (I y II)', descripcion: 'Emblemática cala de la zona turística sur de Vinaròs. Compuesta por grava y cantos rodados, con vegetación típica mediterránea y gran valor paisajístico.', lat: 40.4487, lon: 0.4575 },
+  { id: 'pinets', nombre: 'Cala dels Pinets', descripcion: 'Acogedora cala de la zona sur rodeada de vegetación litoral autóctona.', lat: 40.4614, lon: 0.4687 },
+  { id: 'roques', nombre: 'Cala de les Roques', descripcion: 'Litoral rocoso orientado al descanso y la pesca deportiva de orilla.', lat: 40.4472, lon: 0.4561 },
+  { id: 'les-salines', nombre: 'Playa de les Salines', descripcion: 'Zona de baño abierta en la franja sur, de cantos rodados y aguas limpias.', lat: 40.4444, lon: 0.4542 },
+  { id: 'aiguadoliva', nombre: 'Playa d\'Aiguadoliva', descripcion: 'Extremo sur del término municipal, limitando con Benicarló. Compuesta por arena, grava y cantos rodados. Playa apta para perros oficial de Vinaròs.', lat: 40.4430, lon: 0.4537 },
 ]
 
 type DatosMarinos = {
