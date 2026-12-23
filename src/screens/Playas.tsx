@@ -13,13 +13,21 @@ const FRANJAS: Franja[] = [
   { nombre: 'Noche', inicio: 22, fin: 6 },
 ]
 
-const PLAYAS = [
-  'Fortí',
-  'Fora del Forat',
-  'Les Salines',
-  'Saldonar',
-  'Triador',
-  'Puntal'
+type Playa = {
+  id: string
+  nombre: string
+  descripcion: string
+  lat: number
+  lon: number
+}
+
+const PLAYAS: Playa[] = [
+  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Amplia playa urbana de arena fina situada al norte del castillo, con gran paseo marítimo y todos los servicios.', lat: 40.3620, lon: 0.4110 },
+  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Playa de arena fina y aguas tranquilas protegida por espigones, muy frecuentada por familias.', lat: 40.3550, lon: 0.4050 },
+  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa semiurbana abierta y tranquila situada hacia el sur, junto a la zona marismeña.', lat: 40.3380, lon: 0.4180 },
+  { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Acogedora playa de arena fina y aguas transparentes con zonas de rocas.', lat: 40.3470, lon: 0.4120 },
+  { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa natural de cantos rodados y arena, en entorno tranquilo y residencial.', lat: 40.3300, lon: 0.4220 },
+  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Larga playa virgen de arena fina y dunas situada al sur del término municipal.', lat: 40.3150, lon: 0.4280 },
 ]
 
 type DatosMarinos = {
@@ -35,6 +43,8 @@ type DatosForecast = {
   hourly: {
     time: string[]
     uv_index: number[]
+    temperature_2m: number[]
+    wind_speed_10m: number[]
   }
 }
 
@@ -45,6 +55,8 @@ type FranjaDatos = {
   periodo: number
   tempAgua: number
   uv: number
+  tempAire: number
+  viento: number
 }
 
 const getFranjaDeHora = (hora: number): string => {
@@ -53,8 +65,7 @@ const getFranjaDeHora = (hora: number): string => {
   return 'Noche'
 }
 
-export default function Playas() {
-  const [playa, setPlaya] = useState(PLAYAS[0])
+function BeachDetail({ playa, onBack }: { playa: Playa; onBack: () => void }) {
   const [marinos, setMarinos] = useState<DatosMarinos | null>(null)
   const [forecast, setForecast] = useState<DatosForecast | null>(null)
   const [cargando, setCargando] = useState(true)
@@ -64,8 +75,8 @@ export default function Playas() {
     setCargando(true)
     setError(null)
 
-    const urlMarine = 'https://marine-api.open-meteo.com/v1/marine?latitude=40.4716&longitude=0.4764&hourly=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid&forecast_days=3'
-    const urlForecast = 'https://api.open-meteo.com/v1/forecast?latitude=40.4716&longitude=0.4764&hourly=uv_index&timezone=Europe%2FMadrid&forecast_days=3'
+    const urlMarine = `https://marine-api.open-meteo.com/v1/marine?latitude=${playa.lat}&longitude=${playa.lon}&hourly=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid&forecast_days=3`
+    const urlForecast = `https://api.open-meteo.com/v1/forecast?latitude=${playa.lat}&longitude=${playa.lon}&hourly=uv_index,temperature_2m,wind_speed_10m&timezone=Europe%2FMadrid&forecast_days=3`
 
     Promise.all([
       fetch(urlMarine).then((res) => {
@@ -73,7 +84,7 @@ export default function Playas() {
         return res.json()
       }),
       fetch(urlForecast).then((res) => {
-        if (!res.ok) throw new Error('Error al cargar radiación UV')
+        if (!res.ok) throw new Error('Error al cargar previsión meteorológica')
         return res.json()
       }),
     ])
@@ -86,7 +97,7 @@ export default function Playas() {
         setError(err.message)
         setCargando(false)
       })
-  }, [])
+  }, [playa])
 
   const getFranjas = (): FranjaDatos[] => {
     if (!marinos || !forecast) return []
@@ -124,24 +135,34 @@ export default function Playas() {
 
       const oleajeMedia = horas.reduce((acc, { i }) => acc + (marinos.hourly.wave_height[i] ?? 0), 0) / horas.length
       const periodoMedia = horas.reduce((acc, { i }) => acc + (marinos.hourly.wave_period[i] ?? 0), 0) / horas.length
-      const tempMedia = horas.reduce((acc, { i }) => acc + (marinos.hourly.sea_surface_temperature[i] ?? 0), 0) / horas.length
+      const tempAguaMedia = horas.reduce((acc, { i }) => acc + (marinos.hourly.sea_surface_temperature[i] ?? 0), 0) / horas.length
 
-      const uvHoras = forecast.hourly.time
-        .map((t, i) => ({ t, i, uv: forecast.hourly.uv_index[i] }))
+      const forecastHoras = forecast.hourly.time
+        .map((t, i) => ({
+          t,
+          i,
+          uv: forecast.hourly.uv_index[i],
+          temp: forecast.hourly.temperature_2m[i],
+          viento: forecast.hourly.wind_speed_10m[i],
+        }))
         .filter(({ t }) => {
           const fecha = new Date(t)
           return fecha >= f.fecha && fecha < new Date(f.fecha.getTime() + 8 * 60 * 60 * 1000)
         })
 
-      const uvMax = uvHoras.length > 0 ? Math.max(...uvHoras.map((h) => h.uv ?? 0)) : 0
+      const uvMax = forecastHoras.length > 0 ? Math.max(...forecastHoras.map((h) => h.uv ?? 0)) : 0
+      const tempAireMedia = forecastHoras.length > 0 ? forecastHoras.reduce((acc, h) => acc + (h.temp ?? 0), 0) / forecastHoras.length : 0
+      const vientoMedio = forecastHoras.length > 0 ? forecastHoras.reduce((acc, h) => acc + (h.viento ?? 0), 0) / forecastHoras.length : 0
 
       resultado.push({
         nombre: getFranjaDeHora(f.inicio),
         dia: f.fecha.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' }),
         oleaje: oleajeMedia,
         periodo: periodoMedia,
-        tempAgua: tempMedia,
+        tempAgua: tempAguaMedia,
         uv: uvMax,
+        tempAire: tempAireMedia,
+        viento: vientoMedio,
       })
     })
 
@@ -160,61 +181,131 @@ export default function Playas() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-      <div style={{ background: 'rgba(255,255,255,0.1)', padding: '16px', borderRadius: '12px', backdropFilter: 'blur(10px)' }}>
-        <label style={{ fontSize: '0.95rem', opacity: 0.75, display: 'block', marginBottom: '8px' }}>Elige playa</label>
-        <select
-          value={playa}
-          onChange={(e) => setPlaya(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '12px',
-            borderRadius: '8px',
-            border: 'none',
-            background: 'rgba(0,0,0,0.3)',
-            color: 'var(--text-color)',
-            fontSize: '1.1rem',
-          }}
-        >
-          {PLAYAS.map((p) => (
-            <option key={p} value={p}>{p}</option>
-          ))}
-        </select>
+      <button
+        onClick={onBack}
+        style={{
+          background: 'rgba(255, 255, 255, 0.15)',
+          color: 'var(--text-color)',
+          border: '1px solid var(--accent-color)',
+          borderRadius: '8px',
+          padding: '8px 14px',
+          fontSize: '0.9rem',
+          fontWeight: 'bold',
+          cursor: 'pointer',
+          alignSelf: 'flex-start',
+        }}
+      >
+        ← Volver al listado de playas
+      </button>
+
+      <div style={{ background: 'rgba(26, 26, 26, 0.85)', borderRadius: '14px', padding: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <h2 style={{ fontSize: '1.3rem', color: 'var(--accent-color)', marginBottom: '6px' }}>{playa.nombre}</h2>
+        <p style={{ fontSize: '0.9rem', opacity: 0.9, marginBottom: '12px', lineHeight: '1.4' }}>{playa.descripcion}</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>Lat/Lon: {playa.lat.toFixed(3)}, {playa.lon.toFixed(3)}</span>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${playa.lat},${playa.lon}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--accent-color)', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.85rem' }}
+          >
+            Cómo llegar ↗
+          </a>
+        </div>
       </div>
 
-      {cargando && <p style={{ textAlign: 'center' }}>Cargando datos marinos...</p>}
-      {error && <p style={{ textAlign: 'center', color: '#f39c12' }}>{error}</p>}
+      <h3 style={{ fontSize: '1.1rem', marginTop: '5px', textAlign: 'center', color: 'var(--accent-color)' }}>
+        Previsión Meteorológica y Marina
+      </h3>
+
+      {cargando && <p style={{ textAlign: 'center', padding: '20px' }}>Cargando previsión marina y meteorológica...</p>}
+      {error && <p style={{ textAlign: 'center', color: '#f39c12', padding: '20px' }}>{error}</p>}
 
       {!cargando && !error && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           {franjas.map((f, i) => (
             <div key={i} style={{ background: 'rgba(255,255,255,0.1)', padding: '16px', borderRadius: '12px', backdropFilter: 'blur(10px)' }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span>{f.nombre} · {playa}</span>
+              <h4 style={{ fontSize: '1.1rem', marginBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <span>{f.nombre}</span>
                 <span style={{ fontSize: '0.9rem', color: 'var(--accent-color)', fontWeight: 'bold' }}>{f.dia}</span>
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: '4px' }}>🌊 Oleaje</p>
-                  <p style={{ fontSize: 'clamp(1.7rem, 7vw, 2.2rem)', fontWeight: 'bold', lineHeight: 1.1 }}>{f.oleaje.toFixed(1)} m</p>
+              </h4>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '10px', textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', opacity: 0.8, marginBottom: '2px' }}>🌊 Oleaje</p>
+                  <p style={{ fontSize: '1.4rem', fontWeight: 'bold', lineHeight: 1.1 }}>{f.oleaje.toFixed(1)} m</p>
+                  <p style={{ fontSize: '0.75rem', opacity: 0.6, marginTop: '2px' }}>Periodo: {f.periodo.toFixed(1)}s</p>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: '4px' }}>⏱️ Periodo</p>
-                  <p style={{ fontSize: 'clamp(1.7rem, 7vw, 2.2rem)', fontWeight: 'bold', lineHeight: 1.1 }}>{f.periodo.toFixed(1)} s</p>
+                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '10px', textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', opacity: 0.8, marginBottom: '2px' }}>💧 Temp. Agua</p>
+                  <p style={{ fontSize: '1.4rem', fontWeight: 'bold', lineHeight: 1.1 }}>{f.tempAgua.toFixed(1)}°C</p>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: '4px' }}>🌡️ Agua</p>
-                  <p style={{ fontSize: 'clamp(1.7rem, 7vw, 2.2rem)', fontWeight: 'bold', lineHeight: 1.1 }}>{f.tempAgua.toFixed(1)}°C</p>
+                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '10px', textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', opacity: 0.8, marginBottom: '2px' }}>🌡️ Temp. Aire</p>
+                  <p style={{ fontSize: '1.4rem', fontWeight: 'bold', lineHeight: 1.1 }}>{f.tempAire.toFixed(1)}°C</p>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: '4px' }}>☀️ UV</p>
-                  <p style={{ fontSize: 'clamp(1.7rem, 7vw, 2.2rem)', fontWeight: 'bold', lineHeight: 1.1 }}>{f.uv.toFixed(1)}</p>
-                  <p style={{ fontSize: '0.8rem', opacity: 0.8, marginTop: '2px' }}>{getNivelUV(f.uv)}</p>
+                <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '10px', textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', opacity: 0.8, marginBottom: '2px' }}>💨 Viento</p>
+                  <p style={{ fontSize: '1.4rem', fontWeight: 'bold', lineHeight: 1.1 }}>{f.viento.toFixed(1)} km/h</p>
                 </div>
+              </div>
+              <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', padding: '8px', textAlign: 'center', fontSize: '0.85rem' }}>
+                <span>☀️ Índice UV máx: <strong>{f.uv.toFixed(1)}</strong> ({getNivelUV(f.uv)})</span>
               </div>
             </div>
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+export default function Playas() {
+  const [selectedPlaya, setSelectedPlaya] = useState<Playa | null>(null)
+
+  if (selectedPlaya) {
+    return <BeachDetail playa={selectedPlaya} onBack={() => setSelectedPlaya(null)} />
+  }
+
+  return (
+    <div style={{ padding: '15px' }}>
+      <h2 style={{ fontSize: '1.4rem', marginBottom: '15px', textAlign: 'center', textShadow: '1px 1px 3px rgba(0,0,0,0.8)' }}>
+        Playas y Calas de Vinaròs
+      </h2>
+
+      <p style={{ textAlign: 'center', fontSize: '0.85rem', opacity: 0.8, marginBottom: '20px' }}>
+        Selecciona una playa para ver su previsión meteorológica y marina detallada.
+      </p>
+
+      <div style={{ display: 'grid', gap: '15px' }}>
+        {PLAYAS.map(p => (
+          <div
+            key={p.id}
+            onClick={() => setSelectedPlaya(p)}
+            style={{
+              background: 'rgba(26, 26, 26, 0.75)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '14px',
+              padding: '15px',
+              backdropFilter: 'blur(6px)',
+              cursor: 'pointer',
+              transition: 'transform 0.2s, border-color 0.2s'
+            }}
+          >
+            <h3 style={{ fontSize: '1.1rem', marginBottom: '6px', color: 'var(--accent-color)' }}>
+              {p.nombre}
+            </h3>
+            <p style={{ fontSize: '0.85rem', opacity: 0.9, marginBottom: '10px', lineHeight: '1.4' }}>
+              {p.descripcion}
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', opacity: 0.7 }}>
+              <span>Lat/Lon: {p.lat.toFixed(3)}, {p.lon.toFixed(3)}</span>
+              <span style={{ color: 'var(--accent-color)', fontWeight: 'bold' }}>
+                Ver previsión y acceso ↗
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
