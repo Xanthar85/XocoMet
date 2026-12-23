@@ -22,12 +22,12 @@ type Playa = {
 }
 
 const PLAYAS: Playa[] = [
-  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Playa urbana de gran extensión situada junto al casco histórico de Vinaròs, de arena fina y dorada, con Bandera Azul y dotada de un magnífico paseo marítimo.', lat: 40.3620, lon: 0.4110 },
-  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Popular playa urbana de arena dorada protegida por un dique de contención en forma de pequeña bahía, dotada de Bandera Azul y rodeada de palmeras y pinos.', lat: 40.3550, lon: 0.4050 },
-  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa semiurbana y concurrida de arena fina y grava situada en la costa norte, con buenos accesos y servicios básicos.', lat: 40.3380, lon: 0.4180 },
-  { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Acogedora cala de grava y cantos rodados situada en la zona turística norte, con aguas cristalinas de azul turquesa ideales para el baño y el buceo.', lat: 40.3470, lon: 0.4120 },
-  { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa tranquila de arena gruesa y cantos rodados ubicada en la zona residencial norte, perfecta para el descanso y la práctica de snorkel.', lat: 40.3300, lon: 0.4220 },
-  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Cala natural de grava y cantos rodados situada en la hermosa zona turística norte de Vinaròs, muy apreciada por la gran limpieza de sus aguas y para practicar submarinismo.', lat: 40.3150, lon: 0.4280 },
+  { id: 'forti', nombre: 'Playa del Fortí', descripcion: 'Playa urbana de gran extensión situada junto al casco histórico de Vinaròs, de arena fina y dorada, con Bandera Azul y dotada de un magnífico paseo marítimo.', lat: 40.4697, lon: 0.4786 },
+  { id: 'fora-del-forat', nombre: 'Playa Fora del Forat', descripcion: 'Popular playa urbana de arena dorada conectada con el paseo marítimo, dotada de servicios y próxima al centro histórico.', lat: 40.4722, lon: 0.4792 },
+  { id: 'les-salines', nombre: 'Playa Les Salines', descripcion: 'Playa abierta de cantos rodados y aguas limpias situada en la zona turística sur de Vinaròs.', lat: 40.4444, lon: 0.4542 },
+  { id: 'saldonar', nombre: 'Playa del Saldonar', descripcion: 'Playa abierta compuesta de cantos rodados y grava, dotada de fácil acceso desde las urbanizaciones de la costa norte.', lat: 40.4958, lon: 0.4972 },
+  { id: 'triador', nombre: 'Playa del Triador', descripcion: 'Playa mixta de arena y grava situada al sur del núcleo urbano, muy frecuentada por vecinos y bañistas.', lat: 40.4542, lon: 0.4639 },
+  { id: 'puntal', nombre: 'Playa del Puntal', descripcion: 'Cala del Puntal (I y II), situada inequívocamente en la zona turística sur de Vinaròs. Compuesta por grava y cantos rodados, con vegetación típica mediterránea y un entorno de gran valor paisajístico.', lat: 40.4487, lon: 0.4575 },
 ]
 
 type DatosMarinos = {
