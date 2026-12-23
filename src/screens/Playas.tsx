@@ -219,7 +219,7 @@ function BeachDetail({ playa, onBack }: { playa: Playa; onBack: () => void }) {
         <h2 style={{ fontSize: '1.3rem', color: 'var(--accent-color)', marginBottom: '6px' }}>{playa.nombre}</h2>
         <p style={{ fontSize: '0.9rem', opacity: 0.9, marginBottom: '12px', lineHeight: '1.4' }}>{playa.descripcion}</p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>Lat/Lon: {playa.lat.toFixed(3)}, {playa.lon.toFixed(3)}</span>
+          
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${playa.lat},${playa.lon}`}
             target="_blank"
@@ -314,12 +314,7 @@ export default function Playas() {
             <p style={{ fontSize: '0.85rem', opacity: 0.9, marginBottom: '10px', lineHeight: '1.4' }}>
               {p.descripcion}
             </p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', opacity: 0.7 }}>
-              <span>Lat/Lon: {p.lat.toFixed(3)}, {p.lon.toFixed(3)}</span>
-              <span style={{ color: 'var(--accent-color)', fontWeight: 'bold' }}>
-                Ver previsión y acceso ↗
-              </span>
-            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', fontSize: '0\.8rem' }}><span style={{ color: 'var(--accent-color)', fontWeight: 'bold' }}>Ver previsión y acceso ↗</span></div>
           </div>
         ))}
       </div>
